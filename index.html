@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepAI — AI-Powered Interview & Career Platform</title>
+  <meta name="description" content="AI-powered interview prep, smart CV builder, mock tests, and live competitions for Indian students.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ░░░ ANIMATED BACKGROUND ░░░ -->
+<div id="bg-canvas">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+<div id="grid-overlay"></div>
+<canvas id="particle-canvas"></canvas>
+
+<!-- ░░░ NAVIGATION ░░░ -->
+<nav id="navbar">
+  <div class="nav-logo" onclick="showPage('home')">
+    <span>👑</span> PrepAI
+  </div>
+
+  <div class="nav-links">
+    <button class="nav-link active" data-page="home"        onclick="showPage('home')">
+      <i class="fas fa-home"></i> Home
+    </button>
+    <button class="nav-link" data-page="chatbot"     onclick="showPage('chatbot')">
+      <i class="fas fa-robot"></i> AI Coach
+    </button>
+    <button class="nav-link" data-page="cvbuilder"   onclick="showPage('cvbuilder')">
+      <i class="fas fa-file-alt"></i> CV Builder
+    </button>
+    <button class="nav-link" data-page="dashboard"   onclick="showPage('dashboard')">
+      <i class="fas fa-chart-line"></i> Dashboard
+    </button>
+    <button class="nav-link" data-page="mocktest"    onclick="showPage('mocktest')">
+      <i class="fas fa-clipboard-list"></i> Mock Test
+    </button>
+    <button class="nav-link" data-page="competition" onclick="showPage('competition')">
+      <i class="fas fa-trophy"></i> Competition
+    </button>
+  </div>
+
+  <button class="nav-cta" onclick="showPage('chatbot')">Start Preparing →</button>
+  <button id="mobile-menu-btn" style="display:none;background:none;border:none;color:var(--text);font-size:1.3rem;cursor:pointer;padding:0.5rem" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+</nav>
+
+<!-- Mobile dropdown -->
+<div id="mobile-menu" style="display:none;position:fixed;top:66px;left:0;right:0;background:rgba(4,4,10,0.97);border-bottom:1px solid rgba(108,43,217,0.2);z-index:999;padding:0.75rem 1rem;flex-direction:column;gap:0.25rem">
+  <button class="nav-link" style="justify-content:flex-start" onclick="showPage('home');closeMobileMenu()"><i class="fas fa-home"></i> Home</button>
+  <button class="nav-link" style="justify-content:flex-start" onclick="showPage('chatbot');closeMobileMenu()"><i class="fas fa-robot"></i> AI Coach</button>
+  <button class="nav-link" style="justify-content:flex-start" onclick="showPage('cvbuilder');closeMobileMenu()"><i class="fas fa-file-alt"></i> CV Builder</button>
+  <button class="nav-link" style="justify-content:flex-start" onclick="showPage('dashboard');closeMobileMenu()"><i class="fas fa-chart-line"></i> Dashboard</button>
+  <button class="nav-link" style="justify-content:flex-start" onclick="showPage('mocktest');closeMobileMenu()"><i class="fas fa-clipboard-list"></i> Mock Test</button>
+  <button class="nav-link" style="justify-content:flex-start" onclick="showPage('competition');closeMobileMenu()"><i class="fas fa-trophy"></i> Competition</button>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════════ -->
+<section id="home" class="page">
+  <div class="hero-eyebrow"><span class="pulse-dot"></span> AI/ML Powered — Designed for India</div>
+
+  <h1 class="hero-title">
+    <span class="line">Crack Every</span>
+    <span class="line gradient-text">Interview & Exam</span>
+  </h1>
+
+  <p class="hero-desc">
+    AI-powered coaching, smart CV generation, timed mock tests, and live competitions — your complete career launchpad.
+  </p>
+
+  <div class="hero-btns">
+    <button class="btn-royal fade-up delay-4" onclick="showPage('chatbot')">
+      🤖 Talk to AI Coach
+    </button>
+    <button class="btn-ghost fade-up delay-5" onclick="showPage('mocktest')">
+      📝 Take a Mock Test
+    </button>
+  </div>
+
+  <!-- Hero decorative SVG -->
+  <svg class="hero-image-wrap" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+    <circle cx="100" cy="100" r="80" stroke="url(#g1)" stroke-width="2"/>
+    <circle cx="100" cy="100" r="55" stroke="url(#g1)" stroke-width="1" stroke-dasharray="8 4"/>
+    <circle cx="100" cy="100" r="30" fill="url(#g1)" opacity="0.3"/>
+    <polygon points="85,70 125,100 85,130" fill="white" opacity="0.6"/>
+    <defs>
+      <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#8b46f0"/>
+        <stop offset="100%" stop-color="#f4c542"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-num" data-count="50000">0</div><div class="hstat-label">Students</div></div>
+    <div class="hstat"><div class="hstat-num" data-count="200">0</div><div class="hstat-label">Topics</div></div>
+    <div class="hstat"><div class="hstat-num" data-count="98">0</div><div class="hstat-label">% Accuracy</div></div>
+    <div class="hstat"><div class="hstat-num" data-count="10000">0</div><div class="hstat-label">Tests Given</div></div>
+  </div>
+
+  <div class="feat-grid">
+    <div class="feat-card" onclick="showPage('chatbot')">
+      <div class="feat-icon">🤖</div>
+      <div class="feat-title">AI Interview Coach</div>
+      <div class="feat-desc">Ask anything in Hindi or English. Real-time answers powered by Claude AI — technical & HR both.</div>
+    </div>
+    <div class="feat-card" onclick="showPage('cvbuilder')">
+      <div class="feat-icon">📄</div>
+      <div class="feat-title">Smart CV Builder</div>
+      <div class="feat-desc">Fill your details, click Generate — AI creates a professional, ATS-friendly CV in seconds.</div>
+    </div>
+    <div class="feat-card" onclick="showPage('dashboard')">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title">Progress Dashboard</div>
+      <div class="feat-desc">Track scores, topic mastery, study streaks, and recent activity with animated charts.</div>
+    </div>
+    <div class="feat-card" onclick="showPage('mocktest')">
+      <div class="feat-icon">📝</div>
+      <div class="feat-title">AI Mock Tests</div>
+      <div class="feat-desc">Timed tests across 8+ topics with live scoring, smart timer, and detailed analysis.</div>
+    </div>
+    <div class="feat-card" onclick="showPage('competition')">
+      <div class="feat-icon">🏆</div>
+      <div class="feat-title">Live Competitions</div>
+      <div class="feat-desc">Find opponents, join live contests, climb the leaderboard — Matrix-style real battles!</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     AI CHATBOT
+═══════════════════════════════════════════ -->
+<section id="chatbot" class="page">
+  <div class="page-wrap">
+    <div class="page-header" style="margin-bottom:1.25rem">
+      <div class="page-title">🤖 AI Interview Coach</div>
+      <div class="page-sub">Ask anything — interview, coding, ML, career guidance — Hindi or English</div>
+    </div>
+
+    <div class="chat-layout">
+      <!-- Sidebar -->
+      <div class="chat-sidebar">
+        <div class="sidebar-section-label">Topics</div>
+        <div class="chat-topic active" onclick="setTopic(this,'General Interview')"><i class="fas fa-comment-dots"></i> General Interview</div>
+        <div class="chat-topic" onclick="setTopic(this,'Machine Learning')"><i class="fas fa-brain"></i> Machine Learning</div>
+        <div class="chat-topic" onclick="setTopic(this,'Deep Learning')"><i class="fas fa-network-wired"></i> Deep Learning</div>
+        <div class="chat-topic" onclick="setTopic(this,'Data Structures')"><i class="fas fa-sitemap"></i> Data Structures</div>
+        <div class="chat-topic" onclick="setTopic(this,'Algorithms')"><i class="fas fa-code"></i> Algorithms</div>
+        <div class="chat-topic" onclick="setTopic(this,'System Design')"><i class="fas fa-cubes"></i> System Design</div>
+        <div class="chat-topic" onclick="setTopic(this,'Python Programming')"><i class="fab fa-python"></i> Python</div>
+        <div class="chat-topic" onclick="setTopic(this,'SQL & Databases')"><i class="fas fa-database"></i> SQL & Databases</div>
+        <div class="chat-topic" onclick="setTopic(this,'HR & Behavioral')"><i class="fas fa-user-tie"></i> HR & Behavioral</div>
+        <div class="chat-topic" onclick="setTopic(this,'Resume & Projects')"><i class="fas fa-project-diagram"></i> Resume & Projects</div>
+        <div style="border-top:1px solid rgba(108,43,217,0.2);margin-top:0.5rem;padding-top:0.75rem">
+          <div class="chat-topic" onclick="clearChat()"><i class="fas fa-trash"></i> Clear Chat</div>
+        </div>
+      </div>
+
+      <!-- Chat Main -->
+      <div class="chat-main">
+        <div class="chat-topbar">
+          <div class="ai-avatar-wrap">
+            <div class="ai-avatar">🤖</div>
+            <div class="ai-online"></div>
+          </div>
+          <div>
+            <div style="font-weight:600;font-size:0.92rem;color:var(--pearl)">PrepAI Coach</div>
+            <div style="font-size:0.73rem;color:var(--green)">● Active — Ready to help</div>
+          </div>
+          <div id="topic-badge" style="margin-left:auto" class="badge badge-purple">General Interview</div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages"></div>
+
+        <div class="chat-footer">
+          <div class="quick-chips">
+            <button class="chip" onclick="sendQuick('Tell me about yourself — best answer for freshers')">Tell me about yourself</button>
+            <button class="chip" onclick="sendQuick('What is overfitting in machine learning? Explain with example')">Overfitting kya hai?</button>
+            <button class="chip" onclick="sendQuick('Explain binary search with code example')">Binary Search</button>
+            <button class="chip" onclick="sendQuick('Top 10 HR interview questions with answers')">HR Questions</button>
+            <button class="chip" onclick="sendQuick('What is a neural network and how does it work?')">Neural Network</button>
+          </div>
+          <div class="chat-input-row">
+            <textarea class="chat-input" id="chat-input" placeholder="Koi bhi sawaal poochho... (Enter to send, Shift+Enter for new line)" rows="1"></textarea>
+            <button class="send-btn" onclick="sendMessage()" title="Send"><i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CV BUILDER
+═══════════════════════════════════════════ -->
+<section id="cvbuilder" class="page">
+  <div class="page-wrap">
+    <div style="margin-bottom:1.25rem">
+      <div class="page-title">📄 Smart CV Builder</div>
+      <div class="page-sub">Fill your details → AI generates a professional, downloadable CV</div>
+    </div>
+
+    <div class="cv-layout">
+      <!-- Form Panel -->
+      <div class="cv-form-panel">
+
+        <!-- Personal Info -->
+        <div class="form-sec">
+          <div class="form-sec-header"><i class="fas fa-user"></i> Personal Information</div>
+          <div class="input-2col">
+            <div class="input-group"><label class="form-label">Full Name *</label><input class="form-input" id="cv-name" placeholder="Rahul Sharma"></div>
+            <div class="input-group"><label class="form-label">Job Title *</label><input class="form-input" id="cv-title" placeholder="ML Engineer / Data Scientist"></div>
+          </div>
+          <div class="input-2col">
+            <div class="input-group"><label class="form-label">Email *</label><input class="form-input" id="cv-email" type="email" placeholder="rahul@email.com"></div>
+            <div class="input-group"><label class="form-label">Phone</label><input class="form-input" id="cv-phone" placeholder="+91 9876543210"></div>
+          </div>
+          <div class="input-2col">
+            <div class="input-group"><label class="form-label">LinkedIn URL</label><input class="form-input" id="cv-linkedin" placeholder="linkedin.com/in/rahul"></div>
+            <div class="input-group"><label class="form-label">GitHub</label><input class="form-input" id="cv-github" placeholder="github.com/rahul"></div>
+          </div>
+          <div class="input-group"><label class="form-label">Location</label><input class="form-input" id="cv-loc" placeholder="Delhi, India"></div>
+        </div>
+
+        <!-- Summary -->
+        <div class="form-sec">
+          <div class="form-sec-header"><i class="fas fa-pen-nib"></i> Professional Summary</div>
+          <div class="input-group">
+            <label class="form-label">Brief intro (AI will enhance it automatically)</label>
+            <textarea class="form-input" id="cv-summary" placeholder="3+ years ML engineer passionate about NLP and computer vision..." style="min-height:85px;resize:vertical"></textarea>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-sec">
+          <div class="form-sec-header"><i class="fas fa-briefcase"></i> Work Experience</div>
+          <div class="input-2col">
+            <div class="input-group"><label class="form-label">Company</label><input class="form-input" id="cv-company" placeholder="TechCorp Pvt Ltd"></div>
+            <div class="input-group"><label class="form-label">Your Role</label><input class="form-input" id="cv-role" placeholder="Data Scientist"></div>
+          </div>
+          <div class="input-2col">
+            <div class="input-group"><label class="form-label">Duration</label><input class="form-input" id="cv-dur" placeholder="Jan 2022 – Present"></div>
+            <div class="input-group"><label class="form-label">Location</label><input class="form-input" id="cv-eloc" placeholder="Bangalore"></div>
+          </div>
+          <div class="input-group">
+            <label class="form-label">Key Achievements / Responsibilities</label>
+            <textarea class="form-input" id="cv-exp" placeholder="• Built ML pipeline that improved accuracy by 20%&#10;• Led team of 4 on NLP project serving 1M users&#10;• Reduced inference latency by 40% using quantization" style="min-height:95px;resize:vertical"></textarea>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="form-sec">
+          <div class="form-sec-header"><i class="fas fa-graduation-cap"></i> Education</div>
+          <div class="input-2col">
+            <div class="input-group"><label class="form-label">Degree</label><input class="form-input" id="cv-degree" placeholder="B.Tech Computer Science"></div>
+            <div class="input-group"><label class="form-label">Institute</label><input class="form-input" id="cv-college" placeholder="IIT Delhi"></div>
+          </div>
+          <div class="input-2col">
+            <div class="input-group"><label class="form-label">Year</label><input class="form-input" id="cv-year" placeholder="2018 – 2022"></div>
+            <div class="input-group"><label class="form-label">CGPA / %</label><input class="form-input" id="cv-cgpa" placeholder="8.5 / 10"></div>
+          </div>
+        </div>
+
+        <!-- Skills -->
+        <div class="form-sec">
+          <div class="form-sec-header"><i class="fas fa-tools"></i> Technical Skills</div>
+          <div class="input-group">
+            <label class="form-label">Add skill and press Enter</label>
+            <input class="form-input" id="skill-input" placeholder="e.g. Python, TensorFlow, SQL...">
+            <div class="skill-pill-wrap" id="skill-pills"></div>
+          </div>
+        </div>
+
+        <!-- Projects -->
+        <div class="form-sec">
+          <div class="form-sec-header"><i class="fas fa-project-diagram"></i> Key Projects</div>
+          <div class="input-group"><label class="form-label">Project 1 — Name</label><input class="form-input" id="cv-p1name" placeholder="Sentiment Analysis System"></div>
+          <div class="input-group"><label class="form-label">Project 1 — Description & Tech Stack</label><textarea class="form-input" id="cv-p1desc" placeholder="Built real-time sentiment analysis using BERT. Tech: Python, PyTorch, FastAPI, Docker" style="min-height:75px;resize:vertical"></textarea></div>
+          <div class="input-group" style="margin-top:0.5rem"><label class="form-label">Project 2 — Name</label><input class="form-input" id="cv-p2name" placeholder="Object Detection App"></div>
+          <div class="input-group"><label class="form-label">Project 2 — Description & Tech Stack</label><textarea class="form-input" id="cv-p2desc" placeholder="YOLO-based real-time detection. Tech: Python, OpenCV, Flask, AWS" style="min-height:75px;resize:vertical"></textarea></div>
+        </div>
+
+        <!-- Certs -->
+        <div class="form-sec">
+          <div class="form-sec-header"><i class="fas fa-certificate"></i> Certifications & Achievements</div>
+          <textarea class="form-input" id="cv-certs" placeholder="• Deep Learning Specialization — Coursera (Andrew Ng)&#10;• AWS Certified ML Specialty&#10;• Kaggle Expert — Top 5% ranking" style="min-height:85px;resize:vertical"></textarea>
+        </div>
+
+        <!-- Buttons -->
+        <div class="cv-btns-row">
+          <button class="cv-gen-btn" onclick="generateCV()">✨ Generate CV with AI</button>
+          <button class="cv-dl-btn" id="cv-dl-btn" onclick="downloadCV()">⬇️ Download PDF</button>
+        </div>
+      </div>
+
+      <!-- Preview Panel -->
+      <div class="cv-preview-panel">
+        <div class="section-label" style="margin-bottom:1rem"><i class="fas fa-eye" style="font-size:0.85rem;color:var(--purple-soft)"></i> Live Preview</div>
+
+        <div class="cv-placeholder" id="cv-placeholder">
+          <div class="cv-placeholder-icon">📄</div>
+          <div>
+            <div style="font-weight:600;color:var(--silver);margin-bottom:0.4rem">Your CV preview here</div>
+            <div style="font-size:0.78rem;color:var(--text3)">Fill the form and click<br>"Generate CV with AI"</div>
+          </div>
+        </div>
+
+        <div id="cv-paper"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     DASHBOARD
+═══════════════════════════════════════════ -->
+<section id="dashboard" class="page">
+  <div class="page-wrap">
+    <div style="margin-bottom:1.5rem">
+      <div class="page-title">📊 Progress Dashboard</div>
+      <div class="page-sub">Your complete learning analytics and performance overview</div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="dash-kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-icon">📝</div>
+        <div class="kpi-val" style="color:var(--purple-soft)">24</div>
+        <div class="kpi-label">Tests Taken</div>
+        <div class="kpi-change">↑ +4 this week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-val" style="color:var(--green)">78%</div>
+        <div class="kpi-label">Avg Score</div>
+        <div class="kpi-change">↑ +5% from last week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">📚</div>
+        <div class="kpi-val" style="color:var(--gold)">17</div>
+        <div class="kpi-label">Topics Covered</div>
+        <div class="kpi-change">of 50 total topics</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon">🔥</div>
+        <div class="kpi-val" style="color:var(--cyan)">12</div>
+        <div class="kpi-label">Day Streak</div>
+        <div class="kpi-change">Keep it up! 💪</div>
+      </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="dash-charts-row">
+      <div class="chart-panel">
+        <div class="chart-panel-title"><span>📈</span> Score Trend — Last 7 Tests</div>
+        <div class="bar-chart" id="score-bar-chart"></div>
+      </div>
+
+      <div class="chart-panel">
+        <div class="chart-panel-title"><span>🧠</span> Topic Mastery</div>
+        <div class="prog-list">
+          <div class="prog-item">
+            <div class="prog-head"><span class="prog-name">Machine Learning</span><span class="prog-pct">85%</span></div>
+            <div class="prog-track"><div class="prog-fill" data-w="85%" data-color="linear-gradient(90deg,var(--purple),var(--purple-soft))"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-head"><span class="prog-name">Python</span><span class="prog-pct">92%</span></div>
+            <div class="prog-track"><div class="prog-fill" data-w="92%" data-color="linear-gradient(90deg,#065f46,var(--green))"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-head"><span class="prog-name">Data Structures</span><span class="prog-pct">72%</span></div>
+            <div class="prog-track"><div class="prog-fill" data-w="72%" data-color="linear-gradient(90deg,#0e7490,var(--cyan))"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-head"><span class="prog-name">Deep Learning</span><span class="prog-pct">61%</span></div>
+            <div class="prog-track"><div class="prog-fill" data-w="61%" data-color="linear-gradient(90deg,#92400e,var(--gold))"></div></div>
+          </div>
+          <div class="prog-item">
+            <div class="prog-head"><span class="prog-name">System Design</span><span class="prog-pct">44%</span></div>
+            <div class="prog-track"><div class="prog-fill" data-w="44%" data-color="linear-gradient(90deg,#991b1b,var(--red))"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activity Feed -->
+    <div class="activity-panel">
+      <div class="chart-panel-title"><span>⚡</span> Recent Activity</div>
+      <div class="activity-list">
+        <div class="activity-row">
+          <div class="act-icon" style="background:rgba(108,43,217,0.15)">📝</div>
+          <div class="act-text">
+            <div class="act-title">Mock Test — Machine Learning (25 Qs)</div>
+            <div class="act-sub">Score: <strong style="color:var(--green)">85%</strong> • Time: 28 min • Rank: Top 15%</div>
+          </div>
+          <div class="act-time">2h ago</div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:rgba(34,211,238,0.1)">🤖</div>
+          <div class="act-text">
+            <div class="act-title">AI Coach Session — Data Structures</div>
+            <div class="act-sub">15 questions answered • Topics: Trees, Graphs, DP</div>
+          </div>
+          <div class="act-time">Yesterday</div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:rgba(244,197,66,0.12)">🏆</div>
+          <div class="act-text">
+            <div class="act-title">Competition — AI Challenge #7</div>
+            <div class="act-sub">Rank: <strong style="color:var(--gold)">3rd place</strong> • Score: 92% • Prize: Certificate</div>
+          </div>
+          <div class="act-time">2 days ago</div>
+        </div>
+        <div class="activity-row">
+          <div class="act-icon" style="background:rgba(74,222,128,0.1)">📄</div>
+          <div class="act-text">
+            <div class="act-title">CV Generated & Downloaded</div>
+            <div class="act-sub">Professional ML Engineer CV — ATS optimized</div>
+          </div>
+          <div class="act-time">3 days ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     MOCK TEST
+═══════════════════════════════════════════ -->
+<section id="mocktest" class="page">
+  <div class="page-wrap">
+    <div style="margin-bottom:1.75rem">
+      <div class="page-title">📝 Mock Test</div>
+      <div class="page-sub">AI-generated questions, real timer, detailed result analysis</div>
+    </div>
+
+    <!-- Setup -->
+    <div class="test-setup" id="test-setup">
+      <div>
+        <div class="section-label" style="margin-bottom:0.85rem">Choose Topic</div>
+        <div class="topic-grid">
+          <div class="topic-card picked" onclick="pickTopic(this,'machine_learning')"><span class="t-icon">🧠</span><span class="t-name">Machine Learning</span></div>
+          <div class="topic-card" onclick="pickTopic(this,'deep_learning')"><span class="t-icon">🔮</span><span class="t-name">Deep Learning</span></div>
+          <div class="topic-card" onclick="pickTopic(this,'algorithms')"><span class="t-icon">⚡</span><span class="t-name">Algorithms</span></div>
+          <div class="topic-card" onclick="pickTopic(this,'data_structures')"><span class="t-icon">🌳</span><span class="t-name">Data Structures</span></div>
+          <div class="topic-card" onclick="pickTopic(this,'python')"><span class="t-icon">🐍</span><span class="t-name">Python</span></div>
+          <div class="topic-card" onclick="pickTopic(this,'aptitude')"><span class="t-icon">🔢</span><span class="t-name">Aptitude</span></div>
+          <div class="topic-card" onclick="pickTopic(this,'general')"><span class="t-icon">🌐</span><span class="t-name">General</span></div>
+        </div>
+      </div>
+
+      <div class="test-config">
+        <div class="cfg-group">
+          <label class="cfg-label">Questions</label>
+          <select class="cfg-select" id="q-count"><option>5</option><option selected>10</option><option>15</option><option>20</option></select>
+        </div>
+        <div class="cfg-group">
+          <label class="cfg-label">Difficulty</label>
+          <select class="cfg-select" id="difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option><option>Mixed</option></select>
+        </div>
+        <div class="cfg-group">
+          <label class="cfg-label">Time / Question (sec)</label>
+          <select class="cfg-select" id="tpq"><option>30</option><option selected>60</option><option>90</option><option>120</option></select>
+        </div>
+        <button class="btn-royal" onclick="startTest()">🚀 Start Test</button>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="test-loading" id="test-loading">
+      <div class="spin-loader"></div>
+      <div style="font-family:'Cinzel',serif;font-size:1.2rem;font-weight:600;color:var(--pearl)">Generating your test...</div>
+      <div style="color:var(--text2);font-size:0.875rem">AI preparing personalized questions</div>
+    </div>
+
+    <!-- Active Test -->
+    <div class="test-active" id="test-active">
+      <div class="test-topbar">
+        <div class="test-meta">
+          <div class="tm-item"><div class="tm-lbl">Question</div><div class="tm-val" id="q-counter">1/10</div></div>
+          <div class="tm-item"><div class="tm-lbl">Live Score</div><div class="tm-val" id="live-score">0/10</div></div>
+          <div class="tm-item"><div class="tm-lbl">Topic</div><div class="tm-val" id="test-topic-lbl" style="font-size:0.78rem;color:var(--text2)">ML</div></div>
+        </div>
+        <div class="timer-circle" id="timer-circle"><span id="timer-disp">60</span></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-num" id="q-num-label">QUESTION 1 OF 10</div>
+        <div class="q-text" id="q-text">Loading question...</div>
+        <div class="opts-list" id="opts-list"></div>
+      </div>
+
+      <div class="test-nav-bar">
+        <div class="q-dots" id="q-dots"></div>
+        <div class="tnav-btns">
+          <button class="tnav-btn" onclick="prevQ()">← Prev</button>
+          <button class="tnav-btn" onclick="nextQ()">Next →</button>
+          <button class="submit-test-btn" onclick="submitTest()">✅ Submit</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-page" id="result-page">
+      <div class="result-hero-card">
+        <span class="res-emoji" id="res-emoji">🎉</span>
+        <div class="res-score" id="res-score">0%</div>
+        <div class="res-grade" id="res-grade">Calculating...</div>
+        <div class="res-stats">
+          <div class="res-stat"><div class="res-stat-val" id="res-correct" style="color:var(--green)">–</div><div class="res-stat-lbl">Correct</div></div>
+          <div class="res-stat"><div class="res-stat-val" id="res-wrong"   style="color:var(--red)">–</div><div class="res-stat-lbl">Wrong</div></div>
+          <div class="res-stat"><div class="res-stat-val" id="res-time"    style="color:var(--cyan)">–</div><div class="res-stat-lbl">Time</div></div>
+        </div>
+      </div>
+
+      <div class="analysis-card" style="margin-bottom:1.25rem">
+        <div class="chart-panel-title"><span>📋</span> Detailed Analysis</div>
+        <div id="result-analysis"></div>
+      </div>
+
+      <div class="res-action-btns">
+        <button class="btn-royal" onclick="resetTest()">🔄 Another Test</button>
+        <button class="btn-ghost" onclick="showPage('dashboard')">📊 Dashboard</button>
+        <button class="btn-ghost" onclick="showPage('chatbot')">🤖 Ask AI</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     COMPETITION
+═══════════════════════════════════════════ -->
+<section id="competition" class="page">
+  <div class="page-wrap">
+    <div style="margin-bottom:1.5rem">
+      <div class="page-title">🏆 Competition Arena</div>
+      <div class="page-sub">Real-time battles with students across India — Matrix style!</div>
+    </div>
+
+    <div class="comp-filter-row">
+      <div class="comp-filters">
+        <button class="filter-btn on">🟢 Live (3)</button>
+        <button class="filter-btn">📅 Upcoming (5)</button>
+        <button class="filter-btn">✅ My Results</button>
+      </div>
+      <button class="btn-royal" onclick="findOpponent()" style="padding:0.55rem 1.3rem;font-size:0.82rem">
+        🔍 Find 1v1 Opponent
+      </button>
+    </div>
+
+    <div class="comp-cards">
+      <div class="comp-card live-card" onclick="joinComp('AI Masters Challenge #12','live')">
+        <span class="comp-badge badge badge-green">🟢 LIVE</span>
+        <div class="comp-title">⚡ AI Masters Challenge #12</div>
+        <div class="comp-info">
+          <span><i class="fas fa-users"></i> 234 competing</span>
+          <span><i class="fas fa-clock"></i> 45 min left</span>
+          <span><i class="fas fa-signal"></i> Medium</span>
+        </div>
+        <div class="comp-topics">Topics: ML, Deep Learning, Python, Statistics</div>
+        <div class="comp-footer">
+          <div class="comp-reward">🏆 Top 10 get Certificates</div>
+          <button class="comp-join-btn live">Join Now</button>
+        </div>
+      </div>
+
+      <div class="comp-card live-card" onclick="joinComp('DSA Sprint','live')">
+        <span class="comp-badge badge badge-green">🟢 LIVE</span>
+        <div class="comp-title">🚀 DSA Sprint Tournament</div>
+        <div class="comp-info">
+          <span><i class="fas fa-users"></i> 156 competing</span>
+          <span><i class="fas fa-clock"></i> 12 min left</span>
+          <span><i class="fas fa-signal"></i> Hard</span>
+        </div>
+        <div class="comp-topics">Topics: Arrays, Trees, Graphs, Dynamic Programming</div>
+        <div class="comp-footer">
+          <div class="comp-reward">🥇 Winner gets PrepAI Pro (1 year)</div>
+          <button class="comp-join-btn live">Join Now</button>
+        </div>
+      </div>
+
+      <div class="comp-card coming-card">
+        <span class="comp-badge badge badge-gold">⏰ Tomorrow</span>
+        <div class="comp-title">🧠 ML Olympiad 2025</div>
+        <div class="comp-info">
+          <span><i class="fas fa-users"></i> 89 registered</span>
+          <span><i class="fas fa-clock"></i> 90 min</span>
+          <span><i class="fas fa-signal"></i> Mixed</span>
+        </div>
+        <div class="comp-topics">Full ML/DL syllabus — All levels</div>
+        <div class="comp-footer">
+          <div class="comp-reward">Starts: Tomorrow 6:00 PM</div>
+          <button class="comp-join-btn reg" onclick="event.stopPropagation();showToast('✅ Registered for ML Olympiad!','success')">Register Free</button>
+        </div>
+      </div>
+
+      <div class="comp-card new-card">
+        <span class="comp-badge badge badge-purple">🆕 NEW</span>
+        <div class="comp-title">💡 Python Pro League</div>
+        <div class="comp-info">
+          <span><i class="fas fa-users"></i> 41 registered</span>
+          <span><i class="fas fa-clock"></i> 60 min</span>
+          <span><i class="fas fa-signal"></i> Easy–Med</span>
+        </div>
+        <div class="comp-topics">Topics: Python fundamentals, OOP, Libraries</div>
+        <div class="comp-footer">
+          <div class="comp-reward">This Weekend — Saturday 4 PM</div>
+          <button class="comp-join-btn reg" onclick="event.stopPropagation();showToast('✅ Registered for Python Pro League!','success')">Register Free</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="lb-card">
+      <div class="lb-header">
+        <i class="fas fa-crown" style="color:var(--gold)"></i>
+        <div class="lb-title">Global Leaderboard — This Week</div>
+        <div class="badge badge-purple" style="margin-left:auto">Live</div>
+      </div>
+      <div class="lb-row"><div class="lb-rank r1">🥇</div><div class="lb-name">Arjun Mehta</div><div class="lb-city">Delhi</div><div class="lb-score">2,847 pts</div></div>
+      <div class="lb-row"><div class="lb-rank r2">🥈</div><div class="lb-name">Priya Singh</div><div class="lb-city">Mumbai</div><div class="lb-score">2,651 pts</div></div>
+      <div class="lb-row"><div class="lb-rank r3">🥉</div><div class="lb-name">Rohit Kumar</div><div class="lb-city">Bangalore</div><div class="lb-score">2,589 pts</div></div>
+      <div class="lb-row"><div class="lb-rank rn">4</div><div class="lb-name">Sneha Patel</div><div class="lb-city">Pune</div><div class="lb-score">2,412 pts</div></div>
+      <div class="lb-row"><div class="lb-rank rn">5</div><div class="lb-name">Vikram Rao</div><div class="lb-city">Chennai</div><div class="lb-score">2,387 pts</div></div>
+      <div class="lb-row me">
+        <div class="lb-rank" style="background:rgba(108,43,217,0.25);color:var(--purple-soft)">You</div>
+        <div class="lb-name" style="color:var(--purple-soft)">Your Name</div>
+        <div class="lb-city">Your City</div>
+        <div class="lb-score">1,250 pts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ░░░ TOAST CONTAINER ░░░ -->
+<div id="toast-container"></div>
+
+<!-- ░░░ MODAL ░░░ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div style="font-family:'Cinzel',serif;font-weight:700;font-size:1.3rem;color:var(--pearl);margin-bottom:0.35rem" id="modal-title"></div>
+    <div style="color:var(--text2);font-size:0.875rem;margin-bottom:1.5rem" id="modal-sub"></div>
+    <div id="modal-body"></div>
+    <div id="modal-btns" style="display:flex;gap:0.75rem;margin-top:1.5rem;flex-wrap:wrap"></div>
+  </div>
+</div>
+
+<!-- ░░░ SCRIPTS ░░░ -->
+<script src="js/particles.js"></script>
+<script src="js/app.js"></script>
+<script>
+  function toggleMobileMenu() {
+    const m = document.getElementById('mobile-menu');
+    m.style.display = m.style.display === 'flex' ? 'none' : 'flex';
+  }
+  function closeMobileMenu() {
+    document.getElementById('mobile-menu').style.display = 'none';
+  }
+</script>
+</body>
+</html>
